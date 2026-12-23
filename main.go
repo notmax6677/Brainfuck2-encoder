@@ -7,6 +7,12 @@ import (
 )
 
 func main() {
+	// exit if no text provided
+	if len(os.Args) < 2 {
+		fmt.Println("No text given. Usage: bf2-encoder 'your text'")
+		os.Exit(1)
+	}
+
 	// get inputted text
 	input := os.Args
 
@@ -26,13 +32,7 @@ func main() {
 			output += "!-;" // just add a space inserting Brainfuck2 command to the output
 		} else { // otherwise
 			// get binary (byte) form of the character value, and keep it as a string
-			byteValue := fmt.Sprintf("%.8b", []byte(string(joinedInput[i])))
-
-			// now we have a problem, the string is surrounded with []
-
-			// so take them out
-			byteValue = strings.Replace(byteValue, "[", "", 1)
-			byteValue = strings.Replace(byteValue, "]", "", 1)
+			byteValue := fmt.Sprintf("%08b", joinedInput[i])
 
 			// add a character command with the new stringified byte value
 			output += "!" + byteValue + ";"
@@ -47,8 +47,8 @@ func main() {
 
 	// if error isn't nil
 	if err != nil {
-		fmt.Print("\nYou fucking idiot.\n\n") // say "You fucking idiot."
-		panic(err)                            // panic the error
+		fmt.Println("Couldn't create output.bf2")
+		os.Exit(1)
 	}
 
 	// try to write the output to the output Brainfuck2 file
@@ -56,8 +56,8 @@ func main() {
 
 	// if there is a write error
 	if writeErr != nil {
-		fmt.Print("\nYou fucking idiot.\n\n") // say "You fucking idiot."
-		panic(err)                            // panic the error
+		fmt.Println("Couldn't write to output.bf2")
+		os.Exit(1)
 	}
 
 	// close the file

@@ -1,1 +1,1 @@
-module bf2-encrypt
+module bf2-encoder
